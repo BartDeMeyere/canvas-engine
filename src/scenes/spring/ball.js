@@ -17,8 +17,11 @@ export class Ball {
 
         ctx.beginPath()
         ctx.arc(this.x, this.y, this.size / 2, 0, Math.PI * 2)
-        ctx.fillStyle = "#000"
+        ctx.lineWidth = .3
+        ctx.fillStyle = "#000000"
+        ctx.strokeStyle = "#736c6c"
         ctx.fill()
+        ctx.stroke()
         ctx.closePath()
 
     }
