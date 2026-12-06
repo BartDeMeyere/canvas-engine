@@ -13,7 +13,7 @@ export class Phyllotaxis {
 
         this.balls = []
         this.n = 0
-        this.c = 7
+        this.c = 8
         this.pointer = pointer
         this.centerX = width / 2
         this.centerY = height / 2
@@ -33,7 +33,7 @@ export class Phyllotaxis {
 
     createBalls() {
 
-        for (let i = 0; i < 2000; i++) {
+        for (let i = 0; i < 2500; i++) {
 
             let a = this.n * 137.5 * (Math.PI / 180)
             let r = this.c * Math.sqrt(this.n)
@@ -41,13 +41,18 @@ export class Phyllotaxis {
             let x = r * Math.cos(a) + this.centerX
             let y = r * Math.sin(a) + this.centerY
 
+            let color = "hsl(" + (a - r) + ",80%,50%)"
+
+
             this.n++
 
-            this.balls.push(new Ball(x, y, 6))
+            this.balls.push(new Ball(x, y, 10, color))
+
+
 
         }
 
-
+        console.log(this.balls)
     }
 
     update() {
